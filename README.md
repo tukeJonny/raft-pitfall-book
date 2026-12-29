@@ -57,7 +57,20 @@ export LAZYFS_BIN="$HOME/lazyfs/lazyfs/build/lazyfs"
 ### TLCの出力
 
 * 違反を検出したときの出力結果の順序は実行ごとに変動し得ます。例えば第２章の `LivenessWF.cfg` において、本書 `Back to state 4` が `Back to state 2` とかになる場合がありますが、実行結果として正常です。
+
+### Jepsenの出力
+
+* ch06の04-forget-on-restart において、90sのテスト ( `--workload kv --faults mixed --checks all` とか) を実行した場合、`state-machine-safety` 違反が出ることがあります (ch07で扱う予定の落とし穴が残ったままなので、実行ごとランダムな要因で引き起こされてしまうことがあるため)。
+    * 想定外の事象ではなく、ch07でどのみち解決される話であるため、数回の実行で解消される見込みです。
+        * 最終的なJepsen testでも解消しない場合は、お手数ですがIssueにご報告いただけますと助かります。
+
 ## 正誤表
 
 [正誤表](errata.md)にまとめています。
+
+## ライセンス
+
+このリポジトリのコードは[MIT License](LICENSE)で公開しています。書籍の本文と図は対象外です。
+
+第5章から第7章のTLA+のモデルは、Diego Ongaroの[raft.tla](https://github.com/ongardie/raft.tla) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) を参考に、変更を加えて書いています。
 
